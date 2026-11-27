@@ -5,8 +5,24 @@ from pathlib import Path
 from threading import Timer
 import webbrowser
 
-SITE = Path(__file__).resolve().parent / 'site'
+# Определение абсолютного пути к каталогу скрипта запуска.
+DIRECTORY_SCRIPT = Path(__file__).resolve().parent
 
+# Формирование возможных путей к собранному сайту JupyterLite.
+DIRECTORIES_SITE_CANDIDATES = [
+    DIRECTORY_SCRIPT / "site",
+    DIRECTORY_SCRIPT / "offline_bundle" / "site",
+]
+
+# Определение существующего каталога собранного сайта.
+SITE = next(
+    (
+        directory_site
+        for directory_site in DIRECTORIES_SITE_CANDIDATES
+        if (directory_site / "lab" / "index.html").is_file()
+    ),
+    DIRECTORIES_SITE_CANDIDATES[0],
+)
 
 class LocalHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
