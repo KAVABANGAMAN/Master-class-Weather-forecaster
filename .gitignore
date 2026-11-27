@@ -1,0 +1,8 @@
+.venv/
+.cache/
+_site/
+offline_bundle/
+__pycache__/
+.ipynb_checkpoints/
+contents/weather_history.csv
+contents/weather_history_metadata.json
